@@ -14,7 +14,7 @@ android.minapi = 23
 android.ndk = 28c
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
-android.skip_update = True
+android.skip_update = False
 android.allow_backup = False
 p4a.bootstrap = sdl2
 
