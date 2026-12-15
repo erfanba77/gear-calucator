@@ -18,7 +18,7 @@
 
 ```bash
 sudo apt update
-sudo apt install -y python3-pip python3-venv git zip unzip openjdk-17-jdk \
+sudo apt install -y python3-pip python3-venv git zip unzip curl openjdk-17-jdk \
   build-essential autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
   libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
@@ -26,6 +26,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip setuptools wheel
 pip install buildozer cython==0.29.36
+
+SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+mkdir -p "$SDK_ROOT"
+curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/android-commandline-tools.zip
+unzip -q /tmp/android-commandline-tools.zip -d "$SDK_ROOT"
+mv "$SDK_ROOT/cmdline-tools" "$SDK_ROOT/tools"
+yes | "$SDK_ROOT/tools/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses
+yes | "$SDK_ROOT/tools/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
+  "platform-tools" "build-tools;36.0.0" "platforms;android-35"
 
 buildozer android debug
 ```
