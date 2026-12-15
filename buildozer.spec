@@ -10,12 +10,11 @@ orientation = portrait
 fullscreen = 0
 android.permissions =
 android.api = 35
-android.build_tools_version = 36.0.0
 android.minapi = 23
 android.ndk = 28c
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
-android.skip_update = False
+android.skip_update = True
 android.allow_backup = False
 p4a.bootstrap = sdl2
 
