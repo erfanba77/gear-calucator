@@ -18,6 +18,14 @@ from kivy.graphics import Color, RoundedRectangle
 import arabic_reshaper
 from bidi.algorithm import get_display
 
+FONT_NAME = "Vazirmatn"
+FONT_DIR = os.path.join(os.path.dirname(__file__), "assets")
+LabelBase.register(
+    name=FONT_NAME,
+    fn_regular=os.path.join(FONT_DIR, "Vazirmatn-Regular.ttf"),
+    fn_bold=os.path.join(FONT_DIR, "Vazirmatn-Bold.ttf"),
+)
+
 
 def fa(text):
     """Shape and reorder Persian/Arabic text for display in Kivy labels."""
@@ -51,9 +59,9 @@ class GearApp(App):
         header = Panel(orientation="vertical", size_hint_y=None, height=dp(82),
                        padding=[dp(15), dp(10)], spacing=dp(3), bg=(0.09, 0.16, 0.23, 1))
         header.add_widget(Label(text="BAZELAN", bold=True, font_size="23sp",
-                                color=(0.96, 0.78, 0.40, 1), halign="right"))
+                                font_name=FONT_NAME, color=(0.96, 0.78, 0.40, 1), halign="right"))
         header.add_widget(Label(text=fa("محاسبه‌گر چرخ‌دنده و تقسیمات"), font_size="15sp",
-                                color=(0.88, 0.92, 0.96, 1), halign="right"))
+                                font_name=FONT_NAME, color=(0.88, 0.92, 0.96, 1), halign="right"))
         root.add_widget(header)
 
         form = Panel(orientation="vertical", size_hint_y=None, height=dp(330),
@@ -71,7 +79,7 @@ class GearApp(App):
         formula = Label(
             text=fa("فرمول: دنده اصلی × تقسیمات = دنده برنجی × نخ × دنده واسطه"),
             size_hint_y=None, height=dp(42), font_size="12sp",
-            color=(0.96, 0.78, 0.40, 1), halign="center", valign="middle"
+            font_name=FONT_NAME, color=(0.96, 0.78, 0.40, 1), halign="center", valign="middle"
         )
         formula.bind(size=lambda w, s: setattr(w, "text_size", s))
         root.add_widget(formula)
@@ -90,7 +98,8 @@ class GearApp(App):
         root.add_widget(actions)
 
         self.summary = Label(text=fa("هنوز محاسبه‌ای انجام نشده"), size_hint_y=None,
-                             height=dp(32), color=(0.96, 0.78, 0.40, 1), font_size="13sp")
+                             height=dp(32), font_name=FONT_NAME,
+                             color=(0.96, 0.78, 0.40, 1), font_size="13sp")
         root.add_widget(self.summary)
 
         self.result_box = GridLayout(cols=1, spacing=dp(6), size_hint_y=None, padding=[0, dp(2)])
@@ -100,7 +109,7 @@ class GearApp(App):
         root.add_widget(scroll)
 
         footer = Label(text=fa("ابتدا دنده‌های موجود بررسی می‌شوند؛ در صورت نبود جواب، بازه انتخابی شما بررسی خواهد شد."),
-                       size_hint_y=None, height=dp(40), font_size="10sp",
+                       size_hint_y=None, height=dp(40), font_size="10sp", font_name=FONT_NAME,
                        color=(0.60, 0.68, 0.75, 1), halign="center", valign="middle")
         footer.bind(size=lambda w, s: setattr(w, "text_size", s))
         root.add_widget(footer)
@@ -119,10 +128,10 @@ class GearApp(App):
     def add_labeled_input(self, parent, label, value):
         box = BoxLayout(orientation="vertical", spacing=dp(2))
         box.add_widget(Label(text=fa(label), size_hint_y=0.42, font_size="11sp",
-                             color=(0.75, 0.82, 0.88, 1), halign="right"))
+                             font_name=FONT_NAME, color=(0.75, 0.82, 0.88, 1), halign="right"))
         field = TextInput(text=value, multiline=False, input_filter="int" if label in
                           ("تعداد تقسیمات نهایی", "تعداد نخ", "از دنده", "تا دنده") else None,
-                          halign="center", font_size="14sp", size_hint_y=0.58,
+                          halign="center", font_size="14sp", font_name=FONT_NAME, size_hint_y=0.58,
                           background_normal="", background_active="",
                           background_color=(0.045, 0.075, 0.105, 1),
                           foreground_color=(0.95, 0.97, 0.99, 1),
@@ -132,7 +141,7 @@ class GearApp(App):
         return field
 
     def make_button(self, text, bg=(0.15, 0.24, 0.32, 1), fg=(0.93, 0.96, 0.98, 1)):
-        return Button(text=fa(text), font_size="12sp", bold=True,
+        return Button(text=fa(text), font_size="12sp", font_name=FONT_NAME, bold=True,
                       background_normal="", background_down="",
                       background_color=bg, color=fg)
 
@@ -174,7 +183,7 @@ class GearApp(App):
                 line = (f"{i:03d}   |   اصلی: {r[0]}   |   واسطه: {r[1]}   |   برنجی: {r[2]}")
                 card = Panel(size_hint_y=None, height=dp(48), padding=[dp(8), dp(4)],
                              bg=(0.12, 0.20, 0.27, 1))
-                card.add_widget(Label(text=line, font_size="12sp",
+                card.add_widget(Label(text=fa(line), font_size="12sp", font_name=FONT_NAME,
                                       color=(0.94, 0.96, 0.98, 1), halign="center"))
                 self.result_box.add_widget(card)
         else:
