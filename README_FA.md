@@ -10,10 +10,11 @@
 - نمایش همه جواب‌ها به ترتیب ردیف
 - کپی نتایج و ذخیره CSV در پوشه داده‌های برنامه
 
-## ساخت APK
-ساخت APK به Android SDK، Android NDK، Java و Buildozer نیاز دارد. این محیط ساخت اندروید را ندارد، بنابراین APK کامپایل‌شده را نمی‌توانم صادقانه به‌عنوان فایل آماده تحویل بدهم. سورس و تنظیمات ساخت آماده‌اند.
+## دریافت فایل APK
+با هر push به شاخه `main`، GitHub Actions فایل APK آزمایشی (debug) را می‌سازد. برای ساخت دستی نیز از زبانه **Actions** گردش‌کار **Build Android APK** را انتخاب و **Run workflow** را اجرا کنید. پس از موفقیت، در صفحه اجرای گردش‌کار، artifact با نام `bazelan-gear-calculator-apk` را از بخش **Artifacts** دانلود کنید. artifact پس از ۱۴ روز منقضی می‌شود.
 
-پیشنهاد می‌شود روی Ubuntu 22.04/24.04 یا WSL2 اجرا شود:
+## ساخت APK به‌صورت محلی
+ساخت APK به Android SDK، Android NDK، Java و Buildozer نیاز دارد. روی Ubuntu 22.04/24.04 یا WSL2 اجرا شود:
 
 ```bash
 sudo apt update
